@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SKILL TRACK</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+
+}
+
+header {
+
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav {
+
+    padding: 15px;
+}
+
+nav button {
+
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+nav button:hover {
+    border-bottom: 2px solid black;
+}
+
+.page {
+    display: none;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+#overview {
+    display: none;
+}
+
+.card {
+    display: inline-block;
+
+    padding: 18px;
+    margin: 7px;
+    width: 170px;
+    border: 1px solid black;
+    border-radius: 0;
+    vertical-align: top;
+}
+
+.panel {
+
+    padding: 20px;
+    margin: 10px;
+    border: 1px solid black;
+    border-radius: 0;
+}
+
+input, select, textarea {
+    padding: 10px;
+    margin: 7px;
+    width: 90%;
+    border: 1px solid black;
+    border-radius: 0;
+}
+
+button.action {
+
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid black;
+    text-align: left;
+}
+
+h2, h3 {
+
+}
+
+.small {
+
+    font-size: 13px;
+}
+
+
+#loginPage .panel { border: 1px solid black; }
+#loginPage input, #loginPage select { box-sizing: border-box; }
+#loginPage .action { background: white; color: black; border: 1px solid black; }
+
+/* Purple-only colour theme */
+body { background: #faf7fc; color: #392344; }
+header { background: #6f3b82; color: white; border-bottom: 5px solid #b58ac5; }
+header h2 { color: white; }
+nav { background: #eee3f3; border-bottom: 1px solid #d6c1df; }
+nav button { background: transparent; color: #573267; font-weight: bold; }
+nav button:hover { background: #dfcce8; border-bottom: 3px solid #8e5aa6; }
+.card { background: #f3eaf7; border: 1px solid #c9add6; border-radius: 12px; }
+.card:nth-of-type(even) { background: #eadcf0; border-color: #bd9aca; }
+.panel { background: white; border: 1px solid #d6c1df; border-left: 5px solid #8e5aa6; border-radius: 12px; box-shadow: 0 3px 10px rgba(75,42,83,.07); }
+input, select, textarea { background: #fdfbfe; color: #392344; border: 1px solid #c9add6; border-radius: 7px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #b58ac5; border-color: #8e5aa6; }
+button.action { background: #6f3b82; color: white; border-radius: 7px; font-weight: bold; }
+button.action:hover { background: #8e5aa6; }
+table th { background: #6f3b82; color: white; }
+table td { background: #fdfbfe; }
+table tr:nth-child(even) td { background: #f3eaf7; }
+#loginPage .panel { background: white; border: 2px solid #8e5aa6; border-top: 7px solid #b58ac5; }
+#loginPage h2 { color: #6f3b82; }
+#loginPage .action { background: #6f3b82; color: white; border: none; }
+#loginPage .action:hover { background: #8e5aa6; }
+.small { color: #765d80; }
+
+/* HOMEPAGE DESIGN */
+#homePage { min-height: 100vh; }
+.homeHeader {
+    align-items: center;
+}
+.homeHeader h2 { margin: 0 0 5px; }
+.homeHero {
+    max-width: 1050px;
+    margin: 55px auto 35px;
+    padding: 35px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+.homeText { max-width: 560px; }
+.homeTag {
+    color: #8e5aa6;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+.homeText h1 {
+    color: #573267;
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 15px 0;
+}
+.homeText p { line-height: 1.7; }
+.homeButton { padding: 13px 25px !important; margin: 15px 0 !important; }
+.homeIllustration {
+    background: #eee3f3;
+    border: 1px solid #d6c1df;
+    border-radius: 22px;
+    padding: 35px;
+    max-width: 300px;
+    text-align: center;
+}
+.homeIcon {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #6f3b82;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+.homeFeatures {
+    max-width: 1050px;
+    margin: 20px auto 50px;
+    padding: 20px;
+    text-align: center;
+}
+.homeFeatureGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+.homeFeature {
+    background: white;
+    border: 1px solid #d6c1df;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+}
+.homeFeature h3 { color: #6f3b82; }
+.homeFeature p { line-height: 1.6; }
+.homeFooter {
+    background: #eee3f3;
+    padding: 18px;
+    text-align: center;
+    color: #573267;
+}
+@media (max-width: 700px) {
+    .homeHero { flex-direction: column; align-items: stretch; margin-top: 25px; }
+    .homeText h1 { font-size: 34px; }
+    .homeIllustration { max-width: none; }
+    .homeFeatureGrid { grid-template-columns: 1fr; }
+    .homeHeader { flex-wrap: wrap; gap: 15px; }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HOMEPAGE -->
+<div id="homePage">
+    <header class="homeHeader">
+        <div>
+            <h2>SkillTrack</h2>
+            <span>Post-training outcome tracking system</span>
+        </div>
+        <button class="action" onclick="openLogin()">Login</button>
+    </header>
+
+    <section class="homeHero">
+        <div class="homeText">
+            <p class="homeTag">SKILLS • EMPLOYMENT • GROWTH</p>
+            <h1>Track Your Skills.<br>Build Your Future.</h1>
+            <p>
+                SkillTrack helps training centres keep track of trainees,
+                their employment status and their progress after training.
+            </p>
+            <button class="action homeButton" onclick="openLogin()">Get Started</button>
+        </div>
+        <div class="homeIllustration">
+            <div class="homeIcon">ST</div>
+            <h3>Your journey after training matters.</h3>
+            <p>One place to manage trainee details and follow-ups.</p>
+        </div>
+    </section>
+
+    <section class="homeFeatures">
+        <h2>What SkillTrack Offers</h2>
+        <div class="homeFeatureGrid">
+            <div class="homeFeature">
+                <h3>Trainee Management</h3>
+                <p>Add, view, search and manage trainee information easily.</p>
+            </div>
+            <div class="homeFeature">
+                <h3>Follow-up Tracking</h3>
+                <p>Keep track of trainees and their six-month follow-up status.</p>
+            </div>
+            <div class="homeFeature">
+                <h3>Progress Dashboard</h3>
+                <p>View employment details and trainee progress in one place.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="homeFooter">
+        SkillTrack | Post-training outcome tracking
+    </footer>
+</div>
+
+
+<div id="loginPage" class="page" style="display:none; max-width:420px; margin:60px auto;">
+    <div class="panel">
+        <h2>SkillTrack Login</h2>
+        <button class="action" onclick="goHome()">Back to Home</button>
+        <p>Select your login type and enter your details.</p>
+        <select id="loginRole">
+            <option value="admin">Admin</option>
+            <option value="trainee">Trainee</option>
+        </select>
+        <input id="loginUsername" placeholder="Username / Gmail">
+        <input id="loginPassword" type="password" placeholder="Password / Trainee ID">
+        <button class="action" onclick="login()">Login</button>
+        <p id="loginMessage" class="small"></p>
+    </div>
+</div>
+
+<div id="app" style="display:none;">
+<header>
+    <div>
+        <h2>SkillTrack</h2>
+        Post-training outcome tracking
+    </div>
+    <p>Skills, Employment & Innovation Dept.</p>
+</header>
+
+<nav id="adminNav">
+    <button onclick="showPage('overview')">Overview</button>
+    <button onclick="showPage('add')">Add Trainee</button>
+    <button onclick="showPage('trainees')">Trainees</button>
+    <button onclick="showPage('followups')">Follow-ups</button>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<nav id="traineeNav" style="display:none;">
+    <button onclick="showPage('myProfile')">My Profile</button>
+    <button onclick="showPage('followups')">Follow-ups</button>
+    <button onclick="showPage('feedback')">Feedback</button>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<!-- PAGE 1: OVERVIEW -->
+
+<div class="page" id="overview">
+
+<h2>Overview Dashboard</h2>
+
+<div id="dueMessage" class="panel">
+    Follow-up information will appear here.
+</div>
+
+<div class="card">
+    <h2 id="total">0</h2>
+    Trainees on record
+</div>
+
+<div class="card">
+    <h2 id="completed">0</h2>
+    Followed up at least once
+</div>
+
+<div class="card">
+    <h2 id="placed">0%</h2>
+    Currently placed
+</div>
+
+<div class="card">
+    <h2 id="salary">Rs. 0</h2>
+    Average monthly income
+</div>
+
+<div class="card">
+    <h2 id="due">0</h2>
+    Follow-ups due
+</div>
+
+<div class="panel">
+    <h3>Outcome Status</h3>
+    <p id="outcome">No data yet.</p>
+</div>
+
+<div class="panel">
+    <h3>Placement Rate by Course</h3>
+    <div id="courseReport">No data yet.</div>
+</div>
+
+<div class="panel">
+    <h3>Placement Rate by District</h3>
+    <div id="districtReport">No data yet.</div>
+</div>
+
+<div class="panel">
+    <h3>Reasons for Non-placement / Drop-out</h3>
+    <p id="reasonReport">No data yet.</p>
+</div>
+
+</div>
+
+<!-- PAGE 2: ADD TRAINEE -->
+
+<div class="page" id="add">
+
+<div class="panel">
+<h2>Add Trainee</h2>
+
+<input id="name" placeholder="Trainee Name">
+
+<input id="email" type="email" placeholder="Gmail ID">
+
+<button class="action" onclick="generateID()">Generate ID</button>
+
+<input id="traineeID" placeholder="Trainee ID" readonly>
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="course" placeholder="Course Studied">
+
+<input id="district" placeholder="District">
+
+<select id="status" onchange="employmentFields()">
+<option value="">Employment Status</option>
+<option value="Employed">Employed</option>
+<option value="Unemployed">Unemployed</option>
+<option value="Not contacted">Not contacted</option>
+</select>
+
+<div id="jobFields" style="display:none">
+
+<label>Joining Date</label>
+<input type="date" id="joining">
+
+<label>Leaving Training Centre Date</label>
+<input type="date" id="leaving">
+
+<input type="number" id="salaryInput" placeholder="Monthly Salary">
+
+<input id="company" placeholder="Company Name">
+
+<input id="position" placeholder="Job Position">
+
+</div>
+
+<h3>Reminder Mode</h3>
+
+<label><input type="checkbox" name="mode" value="SMS"> SMS</label><br>
+<label><input type="checkbox" name="mode" value="WhatsApp"> WhatsApp</label><br>
+<label><input type="checkbox" name="mode" value="Email"> Email</label>
+
+<br>
+
+<button class="action" onclick="saveTrainee()">Save Trainee</button>
+
+</div>
+</div>
+
+<!-- PAGE 3: TRAINEES -->
+
+<div class="page" id="trainees">
+
+<div class="panel">
+<h2>Trainees</h2>
+
+<input id="search" placeholder="Search name, course, provider or district"
+oninput="displayTrainees()">
+
+<select id="filter" onchange="displayTrainees()">
+<option value="All">All statuses</option>
+<option value="Employed">Employed</option>
+<option value="Unemployed">Unemployed</option>
+<option value="Not contacted">Not contacted</option>
+</select>
+
+<button class="action" onclick="exportCSV()">Export CSV</button>
+<button class="action" onclick="loadSample()">Load Sample Data</button>
+
+<table>
+<thead>
+<tr>
+<th>Name / Phone</th>
+<th>Course</th>
+<th>District</th>
+<th>Status</th>
+<th>Next Follow-up</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="traineeList"></tbody>
+</table>
+
+</div>
+</div>
+
+<!-- PAGE 4: FOLLOW-UPS -->
+
+<div class="page" id="followups">
+
+<div class="panel">
+<h2>Follow-up Queue</h2>
+<p>Check trainees who need a six-month follow-up.</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Next Follow-up</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="followList"></tbody>
+</table>
+
+</div>
+</div>
+
+<!-- PAGE 5: FEEDBACK -->
+
+<div class="page" id="feedback">
+
+<div class="panel">
+<h2>Training Feedback</h2>
+
+<input id="feedbackName" placeholder="Trainee Name">
+
+<select id="rating">
+<option value="">Select Rating</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>Needs Improvement</option>
+</select>
+
+<textarea id="comments" placeholder="Write your feedback"></textarea>
+
+<button class="action" onclick="submitFeedback()">Submit Feedback</button>
+
+<p id="feedbackResult"></p>
+</div>
+
+</div>
+
+<div class="page" id="myProfile">
+    <div class="panel">
+        <h2>My Trainee Profile</h2>
+        <p><b>Name:</b> <span id="myName"></span></p>
+        <p><b>Trainee ID:</b> <span id="myID"></span></p>
+        <p><b>Email:</b> <span id="myEmail"></span></p>
+        <p><b>Phone:</b> <span id="myPhone"></span></p>
+        <p><b>Course:</b> <span id="myCourse"></span></p>
+        <p><b>District:</b> <span id="myDistrict"></span></p>
+        <p><b>Employment Status:</b> <span id="myStatus"></span></p>
+        <p><b>Company:</b> <span id="myCompany"></span></p>
+        <p><b>Job Position:</b> <span id="myPosition"></span></p>
+        <p><b>Monthly Salary:</b> Rs. <span id="mySalary"></span></p>
+        <p><b>Next Follow-up:</b> <span id="myFollowup"></span></p>
+        <button class="action" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// STORE TRAINEE DETAILS
+
+let trainees = JSON.parse(localStorage.getItem("trainees")) || [];
+let currentTrainee = null;
+
+function openLogin() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+}
+
+function goHome() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("loginMessage").innerText = "";
+}
+
+function login() {
+    let role = document.getElementById("loginRole").value;
+    let username = document.getElementById("loginUsername").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+    let message = document.getElementById("loginMessage");
+
+    if (role === "admin") {
+        if (username === "admin" && password === "admin123") {
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            document.getElementById("adminNav").style.display = "block";
+            document.getElementById("traineeNav").style.display = "none";
+            document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+            showPage("overview");
+        } else {
+            message.innerText = "Invalid admin username or password.";
+        }
+    } else {
+        let trainee = trainees.find(t =>
+            t.email.toLowerCase() === username.toLowerCase() && t.id === password
+        );
+
+        if (trainee) {
+            currentTrainee = trainee;
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            document.getElementById("adminNav").style.display = "none";
+            document.getElementById("traineeNav").style.display = "block";
+            document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+
+            document.getElementById("myName").innerText = trainee.name;
+            document.getElementById("myID").innerText = trainee.id;
+            document.getElementById("myEmail").innerText = trainee.email;
+            document.getElementById("myPhone").innerText = trainee.phone;
+            document.getElementById("myCourse").innerText = trainee.course;
+            document.getElementById("myDistrict").innerText = trainee.district;
+            document.getElementById("myStatus").innerText = trainee.status;
+            document.getElementById("myCompany").innerText = trainee.company || "-";
+            document.getElementById("myPosition").innerText = trainee.position || "-";
+            document.getElementById("mySalary").innerText = trainee.salary || 0;
+            document.getElementById("myFollowup").innerText = nextDate(trainee);
+            document.getElementById("feedbackName").value = trainee.name;
+            document.getElementById("feedbackName").readOnly = true;
+            document.getElementById("myProfile").style.display = "block";
+        } else {
+            message.innerText = "Trainee not found. Check your Gmail and Trainee ID.";
+        }
+    }
+}
+
+function logout() {
+    currentTrainee = null;
+    document.getElementById("app").style.display = "none";
+    document.getElementById("adminNav").style.display = "none";
+    document.getElementById("traineeNav").style.display = "none";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("loginUsername").value = "";
+    document.getElementById("loginPassword").value = "";
+    document.getElementById("loginMessage").innerText = "";
+}
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(function(p) {
+        p.style.display = "none";
+    });
+
+    document.getElementById(page).style.display = "block";
+
+    updateDashboard();
+    displayTrainees();
+    displayFollowups();
+}
+
+// GENERATE ID USING GMAIL
+
+function generateID() {
+    let email = document.getElementById("email").value;
+
+    if (!email.endsWith("@gmail.com")) {
+        alert("Enter a valid Gmail address");
+        return;
+    }
+
+    let id = 0;
+
+    for (let i = 0; i < email.length; i++) {
+        id += email.charCodeAt(i);
+    }
+
+    document.getElementById("traineeID").value =
+        "ST" + id + Date.now().toString().slice(-4);
+}
+
+// SHOW EMPLOYMENT FIELDS
+
+function employmentFields() {
+    let status = document.getElementById("status").value;
+
+    document.getElementById("jobFields").style.display =
+        status === "Employed" ? "block" : "none";
+}
+
+// SAVE TRAINEE
+
+function saveTrainee() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let id = document.getElementById("traineeID").value;
+    let phone = document.getElementById("phone").value;
+    let course = document.getElementById("course").value;
+    let district = document.getElementById("district").value;
+    let status = document.getElementById("status").value;
+
+    let modes = [];
+
+    document.querySelectorAll('input[name="mode"]:checked')
+    .forEach(function(item) {
+        modes.push(item.value);
+    });
+
+    if (!name || !email || !id || !phone || !course || !district || !status) {
+        alert("Please fill all required details");
+        return;
+    }
+
+    if (trainees.some(function(t) { return t.email === email; })) {
+        alert("This Gmail is already registered");
+        return;
+    }
+
+    if (modes.length === 0) {
+        alert("Select a reminder mode");
+        return;
+    }
+
+    let leaving = document.getElementById("leaving").value;
+
+    if (status === "Employed" && !leaving) {
+        alert("Enter the leaving training centre date");
+        return;
+    }
+
+    let trainee = {
+        name: name,
+        email: email,
+        id: id,
+        phone: phone,
+        course: course,
+        district: district,
+        status: status,
+        joining: document.getElementById("joining").value,
+        leaving: leaving,
+        salary: Number(document.getElementById("salaryInput").value) || 0,
+        company: document.getElementById("company").value,
+        position: document.getElementById("position").value,
+        modes: modes,
+        followed: false,
+        reason: ""
+    };
+
+    trainees.push(trainee);
+    saveData();
+
+    alert("Trainee added successfully!");
+
+    showPage("trainees");
+}
+
+// SAVE DATA
+
+function saveData() {
+    localStorage.setItem("trainees", JSON.stringify(trainees));
+    updateDashboard();
+    displayTrainees();
+    displayFollowups();
+}
+
+// CALCULATE NEXT FOLLOW-UP
+
+function nextDate(t) {
+    if (!t.leaving) return "-";
+
+    let date = new Date(t.leaving + "T00:00:00");
+    date.setMonth(date.getMonth() + 6);
+
+    return date.toLocaleDateString("en-IN");
+}
+
+// CHECK FOLLOW-UP DUE
+
+function isDue(t) {
+    if (!t.leaving || t.followed) return false;
+
+    let date = new Date(t.leaving + "T00:00:00");
+    date.setMonth(date.getMonth() + 6);
+
+    return date <= new Date();
+}
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    let total = trainees.length;
+    let employed = trainees.filter(t => t.status === "Employed");
+    let completed = trainees.filter(t => t.followed).length;
+    let due = trainees.filter(isDue).length;
+
+    let average = employed.length ?
+        employed.reduce((sum, t) => sum + t.salary, 0) / employed.length : 0;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("completed").innerText = completed;
+    document.getElementById("placed").innerText =
+        total ? Math.round(employed.length / total * 100) + "%" : "0%";
+    document.getElementById("salary").innerText =
+        "Rs. " + Math.round(average);
+    document.getElementById("due").innerText = due;
+
+    document.getElementById("dueMessage").innerText =
+        due + " trainee(s) are due for a six-month follow-up.";
+
+    document.getElementById("outcome").innerText =
+        "Employed: " + employed.length +
+        " | Unemployed: " +
+        trainees.filter(t => t.status === "Unemployed").length +
+        " | Not contacted: " +
+        trainees.filter(t => t.status === "Not contacted").length;
+
+    document.getElementById("courseReport").innerHTML =
+        makeReport("course");
+
+    document.getElementById("districtReport").innerHTML =
+        makeReport("district");
+
+    let reasons = trainees.filter(t => t.reason).map(t => t.reason);
+
+    document.getElementById("reasonReport").innerText =
+        reasons.length ? reasons.join(", ") : "No data yet.";
+}
+
+// COURSE AND DISTRICT REPORT
+
+function makeReport(field) {
+
+    let groups = {};
+
+    trainees.forEach(function(t) {
+        let key = t[field] || "Not given";
+
+        if (!groups[key]) groups[key] = {total: 0, placed: 0};
+
+        groups[key].total++;
+
+        if (t.status === "Employed") groups[key].placed++;
+    });
+
+    let result = "";
+
+    for (let key in groups) {
+        let percentage = Math.round(
+            groups[key].placed / groups[key].total * 100
+        );
+
+        result += "<p>" + key + " - " + percentage + "%</p>";
+    }
+
+    return result || "No data yet.";
+}
+
+// DISPLAY TRAINEES
+
+function displayTrainees() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+    let filter = document.getElementById("filter").value;
+
+    let list = document.getElementById("traineeList");
+    list.innerHTML = "";
+
+    trainees.forEach(function(t, i) {
+
+        let text = (t.name + t.course + t.district + t.email).toLowerCase();
+
+        if (!text.includes(search)) return;
+        if (filter !== "All" && t.status !== filter) return;
+
+        list.innerHTML += `
+        <tr>
+        <td><b>${t.name}</b><br>${t.phone}</td>
+        <td>${t.course}</td>
+        <td>${t.district}</td>
+        <td>${t.status}</td>
+        <td>${nextDate(t)}</td>
+        <td>
+        <button onclick="logFollowup(${i})">Log</button>
+        <button onclick="editTrainee(${i})">Edit</button>
+        <button onclick="deleteTrainee(${i})">Delete</button>
+        </td>
+        </tr>`;
+    });
+}
+
+// LOG FOLLOW-UP
+
+function logFollowup(i) {
+    trainees[i].followed = true;
+    saveData();
+    alert("Follow-up recorded!");
+}
+
+// EDIT TRAINEE
+
+function editTrainee(i) {
+
+    let t = trainees[i];
+
+    let newName = prompt("Enter trainee name", t.name);
+    if (newName === null || !newName.trim()) return;
+
+    t.name = newName.trim();
+
+    let newStatus = prompt(
+        "Enter status: Employed, Unemployed or Not contacted",
+        t.status
+    );
+
+    if (newStatus !== null &&
+        ["Employed", "Unemployed", "Not contacted"].includes(newStatus)) {
+        t.status = newStatus;
+    }
+
+    saveData();
+}
+
+// DELETE TRAINEE
+
+function deleteTrainee(i) {
+    if (confirm("Delete this trainee?")) {
+        trainees.splice(i, 1);
+        saveData();
+    }
+}
+
+// FOLLOW-UP LIST
+
+function displayFollowups() {
+
+    let list = document.getElementById("followList");
+    list.innerHTML = "";
+
+    trainees.forEach(function(t, i) {
+
+        if (currentTrainee && t.id !== currentTrainee.id) return;
+        if (!t.leaving) return;
+
+        list.innerHTML += `
+        <tr>
+        <td>${t.name}</td>
+        <td>${t.phone}</td>
+        <td>${nextDate(t)}</td>
+        <td>${t.followed ? "Followed up" : "Pending"}</td>
+        <td><button onclick="logFollowup(${i})">Log Follow-up</button></td>
+        </tr>`;
+    });
+}
+
+// EXPORT CSV
+
+function exportCSV() {
+
+    let csv = "Name,Email,Phone,Course,District,Status,Salary,Company,Position\n";
+
+    trainees.forEach(function(t) {
+        csv += [
+            t.name, t.email, t.phone, t.course, t.district,
+            t.status, t.salary, t.company, t.position
+        ].map(value => '"' + String(value || "").replace(/"/g, '""') + '"').join(",") + "\n";
+    });
+
+    let file = new Blob([csv], {type: "text/csv"});
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "SkillTrack_Trainees.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// LOAD SAMPLE DATA
+
+function loadSample() {
+
+    if (trainees.length > 0 &&
+        !confirm("Add sample trainee to existing records?")) return;
+
+    trainees.push({
+        name: "Kavidarishini",
+        email: "sample@gmail.com",
+        id: "ST1001",
+        phone: "1234567890",
+        course: "C Programming",
+        district: "Coimbatore",
+        status: "Not contacted",
+        joining: "",
+        leaving: "2026-02-12",
+        salary: 0,
+        company: "",
+        position: "",
+        modes: ["Email"],
+        followed: false,
+        reason: ""
+    });
+
+    saveData();
+    alert("Sample data loaded!");
+}
+
+// FEEDBACK
+
+function submitFeedback() {
+
+    let name = currentTrainee ? currentTrainee.name :
+        document.getElementById("feedbackName").value;
+    let rating = document.getElementById("rating").value;
+    let comments = document.getElementById("comments").value;
+
+    if (!name || !rating) {
+        alert("Select a rating before submitting feedback");
+        return;
+    }
+
+    let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+    feedbacks.push({
+        traineeID: currentTrainee ? currentTrainee.id : "",
+        name: name,
+        rating: rating,
+        comments: comments,
+        date: new Date().toLocaleDateString("en-IN")
+    });
+    localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+    document.getElementById("feedbackResult").innerText =
+        "Thank you " + name + "! Your feedback has been submitted.";
+    document.getElementById("rating").value = "";
+    document.getElementById("comments").value = "";
+
+    alert("Feedback submitted successfully!");
+}
+
+// INITIAL DISPLAY
+
+updateDashboard();
+displayTrainees();
+displayFollowups();
+
+</script>
+
+</body>
+</html>
